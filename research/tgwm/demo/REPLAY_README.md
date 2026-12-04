@@ -30,3 +30,9 @@ node research/tgwm/tests/replay.test.cjs
 ```
 
 These check public asset integrity, local page references, interaction boundaries, missing-value handling and annotation consistency. They are software checks, not research trials. Native Edge desktop and 400-pixel responsive-emulation previews were also inspected during the update; physical mobile devices and other browser engines were not tested.
+
+## Playback robustness
+
+The player hides a previous image while the next selected frame loads, and reports a failed image request without replacing it with fabricated footage. Repeated playback ticks do not reassign the same image URL. Playback pauses when the browser reports the tab as hidden. Arrow keys work on the replay's control and step buttons; range and select controls keep their native keyboard behavior. Wide record tables are keyboard-focusable regions for horizontal scrolling.
+
+Episodes were separately executed. This wording does not assert statistical independence of samples or matched memory stores. No scientific annotations, frame bytes or recorded outcomes were changed by these interface improvements.

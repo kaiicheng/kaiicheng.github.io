@@ -6,6 +6,27 @@
  const unknown=v=>v==null?'unknown':String(v);
  const ack=v=>v===true?'success':v===false?'failure':'unknown';
  const stepButtons=[];
+ const frameStates={f:{path:null},g:{path:null}};
+ function loadFrame(key,record){
+  const state=frameStates[key];
+  if(state.path===record.image)return;
+  state.path=record.image;
+  const img=$('image-'+key),message=$('frame-message-'+key),frame=$('frame-'+key);
+  img.hidden=true;message.hidden=false;
+  message.textContent='Loading the selected archived frame…';frame.setAttribute('aria-busy','true');
+  function ready(){
+   if(state.path!==record.image||!img.complete||!img.naturalWidth)return;
+   img.hidden=false;message.hidden=true;frame.setAttribute('aria-busy','false');
+  }
+  img.onload=ready;
+  img.onerror=()=>{
+   if(state.path!==record.image)return;
+   img.hidden=true;message.hidden=false;frame.setAttribute('aria-busy','false');
+   message.textContent='Frame unavailable. Action annotations remain available below. Reload the page to retry.';
+  };
+  img.src=record.image;
+  if(img.complete&&img.naturalWidth)ready();
+ }
  function render(value){
   seconds=Math.max(0,Math.min(data.duration,Number(value)||0));
   const index=Math.min(data.steps.length-1,Math.floor(seconds/data.secondsPerStep)),step=data.steps[index];
@@ -14,7 +35,7 @@
   if($('step-title').textContent!==label)$('step-title').textContent=label;
   for(const record of step.arms){
    const key=record.arm.toLowerCase(),img=$('image-'+key);
-   img.src=record.image;img.alt=`Archived ${record.arm} policy observation after ${record.action};step ${index+1}`;
+   loadFrame(key,record);img.alt=`Archived ${record.arm} policy observation after ${record.action}; step ${index+1}`;
    $('caption-'+key).textContent=`Action: ${record.action}(${record.objects.join(', ')}). Acknowledgment: ${ack(record.ack)}. Retrieved entries: ${unknown(record.retrievedEntries)}. Original input/output tokens: ${unknown(record.inputTokens)} / ${unknown(record.outputTokens)}. Recorded elapsed since this episode's first saved frame: ${unknown(record.elapsedFromFirstFrame)}s.`;
   }
   const outcomes=data.steps[lastStep].arms.map(r=>`${r.arm} ${r.terminalComplete===true?'complete':r.terminalComplete===false?'not complete':'unknown'}`).join('; ');
@@ -35,10 +56,11 @@
  function moveStep(delta){pause();render(Math.max(0,Math.min(lastStep,Math.floor(seconds/data.secondsPerStep)+delta))*data.secondsPerStep);}
  $('prev').addEventListener('click',()=>moveStep(-1));
  $('next').addEventListener('click',()=>moveStep(1));
- $('replay-controls').addEventListener('keydown',event=>{
+ $('replay').addEventListener('keydown',event=>{
   if(event.target.tagName!=='BUTTON')return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();moveStep(event.key==='ArrowLeft'?-1:1);}
  });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
  for(const [index,step]of data.steps.entries()){
   const button=document.createElement('button');button.type='button';button.textContent=`${index+1}. ${step.label}`;
   button.addEventListener('click',()=>{pause();render(index*data.secondsPerStep);});stepButtons.push(button);$('step-nav').appendChild(button);
@@ -53,9 +75,10 @@
  for(const [i,step]of data.steps.entries())for(const r of step.arms){row($('action-records'),[i+1,r.arm,`${r.action}(${r.objects.join(', ')})`,ack(r.ack),r.retrievedEntries,`${unknown(r.inputTokens)} / ${unknown(r.outputTokens)}`,r.elapsedFromFirstFrame]);}
  for(const record of data.traceOnly){
   const article=document.createElement('article');article.className='trace';
-  const title=document.createElement('h3');title.textContent=`${record.arm}: ${record.complete?'goal complete':'goal not complete'}`;article.appendChild(title);
+  const title=document.createElement('h3');title.textContent=`${record.arm}: ${record.complete===true?'goal complete':record.complete===false?'goal not complete':'goal outcome unknown'}`;article.appendChild(title);
   const info=document.createElement('p');info.className='quiet';info.textContent=`${record.actions.length} recorded actions; ${record.actions.filter(a=>a.ack===false).length} failed acknowledgments. No corresponding camera footage is shown.`;article.appendChild(info);
   const list=document.createElement('ol');for(const action of record.actions){const li=document.createElement('li');li.textContent=`${action.action}(${action.objects.join(', ')}) — acknowledgment ${ack(action.ack)}`;list.appendChild(li);}article.appendChild(list);$('trace-only').appendChild(article);
  }
- render(0);
+ render(0);pause();
+ $('replay-controls').hidden=false;$('step-nav').hidden=false;$('playback-help').hidden=false;$('player-loading').hidden=true;
 })();
