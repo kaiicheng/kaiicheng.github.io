@@ -36,3 +36,9 @@ These check public asset integrity, local page references, interaction boundarie
 The player hides a previous image while the next selected frame loads, and reports a failed image request without replacing it with fabricated footage. Repeated playback ticks do not reassign the same image URL. Playback pauses when the browser reports the tab as hidden. Arrow keys work on the replay's control and step buttons; range and select controls keep their native keyboard behavior. Wide record tables are keyboard-focusable regions for horizontal scrolling.
 
 Episodes were separately executed. This wording does not assert statistical independence of samples or matched memory stores. No scientific annotations, frame bytes or recorded outcomes were changed by these interface improvements.
+
+## Inspecting or sharing a specific action
+
+Use `?step=1#replay` through `?step=5#replay` on the replay URL. The selected-step link updates as the displayed action changes; opening or copying that link returns to the same action landmark. Step numbers are presentation indices, not execution timestamps. Invalid, out-of-range or duplicate step parameters start at the first step.
+
+Each policy panel links to its selected original PNG in a new tab. These links expose the same already-published images, at their original resolution; no new images or research data were added.

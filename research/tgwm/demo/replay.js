@@ -36,6 +36,7 @@
   for(const record of step.arms){
    const key=record.arm.toLowerCase(),img=$('image-'+key);
    loadFrame(key,record);img.alt=`Archived ${record.arm} policy observation after ${record.action}; step ${index+1}`;
+   $('original-'+key).href=record.image;
    $('caption-'+key).textContent=`Action: ${record.action}(${record.objects.join(', ')}). Acknowledgment: ${ack(record.ack)}. Retrieved entries: ${unknown(record.retrievedEntries)}. Original input/output tokens: ${unknown(record.inputTokens)} / ${unknown(record.outputTokens)}. Recorded elapsed since this episode's first saved frame: ${unknown(record.elapsedFromFirstFrame)}s.`;
   }
   const outcomes=data.steps[lastStep].arms.map(r=>`${r.arm} ${r.terminalComplete===true?'complete':r.terminalComplete===false?'not complete':'unknown'}`).join('; ');
@@ -44,6 +45,8 @@
   stepButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   $('prev').disabled=index===0;$('next').disabled=index===lastStep;
   $('seek').setAttribute('aria-valuetext',`${seconds} seconds; ${label}`);
+  $('step-link').href=`?step=${index+1}#replay`;
+  $('step-link').textContent=`Link to step ${index+1}: ${step.label}`;
  }
  function pause(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent=seconds>=data.duration?'Replay':'Play 90-second replay';$('play').setAttribute('aria-pressed','false');}
  $('play').addEventListener('click',()=>{
@@ -79,6 +82,9 @@
   const info=document.createElement('p');info.className='quiet';info.textContent=`${record.actions.length} recorded actions; ${record.actions.filter(a=>a.ack===false).length} failed acknowledgments. No corresponding camera footage is shown.`;article.appendChild(info);
   const list=document.createElement('ol');for(const action of record.actions){const li=document.createElement('li');li.textContent=`${action.action}(${action.objects.join(', ')}) — acknowledgment ${ack(action.ack)}`;list.appendChild(li);}article.appendChild(list);$('trace-only').appendChild(article);
  }
- render(0);pause();
+ const requested=new URLSearchParams(window.location.search).getAll('step');
+ const stepNumber=requested.length===1&&/^[1-9]\d*$/.test(requested[0])?Number(requested[0]):1;
+ const initialStep=stepNumber>=1&&stepNumber<=data.steps.length?stepNumber-1:0;
+ render(initialStep*data.secondsPerStep);pause();
  $('replay-controls').hidden=false;$('step-nav').hidden=false;$('playback-help').hidden=false;$('player-loading').hidden=true;
 })();
