@@ -1,0 +1,278 @@
+{
+  "duration": 90,
+  "secondsPerStep": 18,
+  "description": "Two archived episodes aligned by action index;re-timed for readability,not simultaneous physical execution.",
+  "steps": [
+    {
+      "label": "Open the microwave",
+      "arms": [
+        {
+          "arm": "F",
+          "image": "assets/f-0.png",
+          "sha256": "f0ecfe79d9bebc4027b776aca044fda38991651b31f7499d555cc600c7922841",
+          "action": "open",
+          "objects": [
+            314
+          ],
+          "ack": true,
+          "retrievedEntries": 3,
+          "inputTokens": 1787,
+          "outputTokens": 26,
+          "elapsedFromFirstFrame": 0.0,
+          "terminalComplete": true
+        },
+        {
+          "arm": "G",
+          "image": "assets/g-0.png",
+          "sha256": "6be5535df0d6bf5efbd39c62ecd0ab60552111e98874e28189c5839e2f7d0086",
+          "action": "open",
+          "objects": [
+            314
+          ],
+          "ack": true,
+          "retrievedEntries": 0,
+          "inputTokens": 1142,
+          "outputTokens": 18,
+          "elapsedFromFirstFrame": 0.0,
+          "terminalComplete": true
+        }
+      ]
+    },
+    {
+      "label": "Pick up the plate",
+      "arms": [
+        {
+          "arm": "F",
+          "image": "assets/f-1.png",
+          "sha256": "62d2bbec0464e8a704507c16bdd10e73136a46c410e3c0498976c5dbe16f8579",
+          "action": "grab",
+          "objects": [
+            315
+          ],
+          "ack": true,
+          "retrievedEntries": 3,
+          "inputTokens": 1834,
+          "outputTokens": 26,
+          "elapsedFromFirstFrame": 4.12,
+          "terminalComplete": true
+        },
+        {
+          "arm": "G",
+          "image": "assets/g-1.png",
+          "sha256": "8b67915918d9a194139cde72066d7bd975e583f80a713d4bdb4b7b71244d4246",
+          "action": "grab",
+          "objects": [
+            315
+          ],
+          "ack": true,
+          "retrievedEntries": 1,
+          "inputTokens": 1327,
+          "outputTokens": 26,
+          "elapsedFromFirstFrame": 4.05,
+          "terminalComplete": true
+        }
+      ]
+    },
+    {
+      "label": "Close the microwave",
+      "arms": [
+        {
+          "arm": "F",
+          "image": "assets/f-2.png",
+          "sha256": "66ea6986a95907e34018c196d79dde33ad50ee91b207419eb90ba731287fd5a6",
+          "action": "close",
+          "objects": [
+            314
+          ],
+          "ack": true,
+          "retrievedEntries": 3,
+          "inputTokens": 1873,
+          "outputTokens": 18,
+          "elapsedFromFirstFrame": 9.83,
+          "terminalComplete": true
+        },
+        {
+          "arm": "G",
+          "image": "assets/g-2.png",
+          "sha256": "6ab4d26133d7c453d45c54f16c5ec15ddd87597e6f8d106a0aa10e76560b2026",
+          "action": "close",
+          "objects": [
+            314
+          ],
+          "ack": true,
+          "retrievedEntries": 0,
+          "inputTokens": 1236,
+          "outputTokens": 18,
+          "elapsedFromFirstFrame": 9.67,
+          "terminalComplete": true
+        }
+      ]
+    },
+    {
+      "label": "Walk toward the bed",
+      "arms": [
+        {
+          "arm": "F",
+          "image": "assets/f-3.png",
+          "sha256": "2fadcaa2d7a4f3e2e372896998504403d95cd7db9fb11777792b0c1b1387b864",
+          "action": "walk",
+          "objects": [
+            112
+          ],
+          "ack": true,
+          "retrievedEntries": 3,
+          "inputTokens": 1889,
+          "outputTokens": 18,
+          "elapsedFromFirstFrame": 18.08,
+          "terminalComplete": true
+        },
+        {
+          "arm": "G",
+          "image": "assets/g-3.png",
+          "sha256": "a279a8e0f511b8976785269be5e959546cd13c6fce033da2c2898476a18e8764",
+          "action": "walk",
+          "objects": [
+            112
+          ],
+          "ack": true,
+          "retrievedEntries": 0,
+          "inputTokens": 1246,
+          "outputTokens": 18,
+          "elapsedFromFirstFrame": 18.97,
+          "terminalComplete": true
+        }
+      ]
+    },
+    {
+      "label": "Place the plate on the bed",
+      "arms": [
+        {
+          "arm": "F",
+          "image": "assets/f-4.png",
+          "sha256": "d66e5bc4c3baa178378bc13bd5899590fd3caa80c055b39c80f465e015261b12",
+          "action": "putback",
+          "objects": [
+            315,
+            112
+          ],
+          "ack": true,
+          "retrievedEntries": 3,
+          "inputTokens": 1937,
+          "outputTokens": 21,
+          "elapsedFromFirstFrame": 23.55,
+          "terminalComplete": true
+        },
+        {
+          "arm": "G",
+          "image": "assets/g-4.png",
+          "sha256": "e50d9523763f68a818b34e123dea30ecefc1156aa99c301f6339ed5a1634feb5",
+          "action": "putback",
+          "objects": [
+            315,
+            112
+          ],
+          "ack": true,
+          "retrievedEntries": 0,
+          "inputTokens": 1202,
+          "outputTokens": 21,
+          "elapsedFromFirstFrame": 22.92,
+          "terminalComplete": true
+        }
+      ]
+    }
+  ],
+  "traceOnly": [
+    {
+      "arm": "F",
+      "complete": true,
+      "actions": [
+        {
+          "action": "walk",
+          "objects": [
+            269
+          ],
+          "ack": true
+        },
+        {
+          "action": "grab",
+          "objects": [
+            269
+          ],
+          "ack": true
+        },
+        {
+          "action": "walk",
+          "objects": [
+            374
+          ],
+          "ack": true
+        },
+        {
+          "action": "putback",
+          "objects": [
+            269,
+            374
+          ],
+          "ack": true
+        }
+      ]
+    },
+    {
+      "arm": "G",
+      "complete": false,
+      "actions": [
+        {
+          "action": "walk",
+          "objects": [
+            269
+          ],
+          "ack": true
+        },
+        {
+          "action": "grab",
+          "objects": [
+            269
+          ],
+          "ack": true
+        },
+        {
+          "action": "walk",
+          "objects": [
+            374
+          ],
+          "ack": true
+        },
+        {
+          "action": "putback",
+          "objects": [
+            269,
+            374
+          ],
+          "ack": false
+        },
+        {
+          "action": "walk",
+          "objects": [
+            374
+          ],
+          "ack": true
+        },
+        {
+          "action": "putback",
+          "objects": [
+            269,
+            374
+          ],
+          "ack": false
+        },
+        {
+          "action": "lookat",
+          "objects": [
+            374
+          ],
+          "ack": true
+        }
+      ]
+    }
+  ]
+}

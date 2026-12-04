@@ -4,4 +4,29 @@ Only the allowlisted replay page, styling, scripts and ten archived PNGs are pub
 
 Public release was authorized by the account holder after confirming usage rights and anonymity compatibility. Original private HOLD records describe earlier reviews and are not altered retroactively. No publication approval is inferred from Git access.
 
-The player re-times five observed action landmarks over90 seconds. It does not interpolate scene motion. F/G are factual/guarded retrieval, not Flat/Graph. The separate failure panel is trace-only because footage is missing. User-agent playback requests do not invoke a model or Unity.
+The player re-times five observed action landmarks over 90 seconds. It does not interpolate scene motion. F/G are factual/guarded retrieval, not Flat/Graph. The separate failure panel is trace-only because footage is missing. User-agent playback requests do not invoke a model or Unity.
+
+## What is published
+
+- `replay-data.js` and `replay-data.json` contain identical selected annotations. The JSON download adds no fields to the previously authorized export.
+- `frame-manifest.json` records the SHA-256 of each of the ten unchanged camera images.
+- The displayed record tables are calculated from those annotations in the browser. F has 9,320 input and 109 output tokens across its five displayed calls; G has 6,153 and 101. These are selected-call totals, not total experiment costs or a causal efficiency comparison.
+- The separate trace-only example contains four F actions with no failed acknowledgments, and seven G actions with two failed acknowledgments. F completes and G does not. Failed acknowledgments and task failure are different measurements.
+- Playback speed only changes the presentation speed of still frames. It does not change actions, physical state, original timestamps or task outcomes.
+
+## Verification scope
+
+Frame hashes, action annotations, selected usage and recorded terminal outcomes were compared read-only with retained source records during this update. This is a source-consistency check, not an independent simulator replication. The complete private source archive is not part of this release.
+
+The project overview is an explanatory introduction, not a release of manuscript tables, temporal-memory analyses, ALICE findings or subsequent PhysX studies. No publication acceptance, general method superiority, causal gate effect, visual-policy capability or continuous physical learning is asserted here.
+
+## Local checks
+
+From the public repository root, run:
+
+```powershell
+python -B research/tgwm/tests/check_site.py
+node research/tgwm/tests/replay.test.cjs
+```
+
+These check public asset integrity, local page references, interaction boundaries, missing-value handling and annotation consistency. They are software checks, not research trials. Native Edge desktop and 400-pixel responsive-emulation previews were also inspected during the update; physical mobile devices and other browser engines were not tested.
