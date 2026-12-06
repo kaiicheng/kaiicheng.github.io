@@ -5,6 +5,7 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import xml.etree.ElementTree as ET
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parents[1]
@@ -28,6 +29,8 @@ class Page(HTMLParser):
         for key in ("href", "src"):
             if key in attrs:
                 self.links.append(attrs[key])
+        if "srcset" in attrs:
+            self.links.extend(candidate.strip().split()[0] for candidate in attrs["srcset"].split(","))
 
 
 pages = [PROJECT / "index.html", PROJECT / "demo/index.html"]
@@ -48,6 +51,14 @@ for path in pages:
         if url.fragment:
             assert url.fragment in Page(target).ids, (path.name, link)
         references += 1
+
+for filename in ("workflow-desktop.svg", "workflow-mobile.svg"):
+    diagram = ET.parse(PROJECT / "assets" / filename).getroot()
+    ns = {"svg": "http://www.w3.org/2000/svg"}
+    assert diagram.find("svg:title", ns) is not None
+    assert diagram.find("svg:desc", ns) is not None
+    assert diagram.get("viewBox") and diagram.get("aria-labelledby")
+    assert not diagram.findall(".//svg:script", ns)
 
 data = json.loads((PROJECT / "demo/replay-data.json").read_text())
 original_js = (PROJECT / "demo/replay-data.js").read_text()
